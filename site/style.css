@@ -1,0 +1,277 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/SpaceGrotesk-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* The channel's colours, as in branding/ and src/clipper/config.py (Captions) */
+:root {
+  --noche: #0f0d0c;
+  --sombra: #1e1a17;
+  --papel: #f6eee3;
+  --luz: #f5a524;
+  --brasa: #e0642b;
+  --humo: #a39a90;
+  --line: rgba(245, 165, 36, 0.18);
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--noche);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--papel);
+  font: 17px/1.65 var(--body);
+  /* the light the brand stands in front of */
+  background:
+    radial-gradient(42rem 32rem at 88% -10%, rgba(245, 165, 36, 0.22), transparent 70%),
+    radial-gradient(30rem 22rem at 100% 8%, rgba(224, 100, 43, 0.12), transparent 70%),
+    var(--noche);
+}
+
+.wrap {
+  width: min(860px, 100% - 40px);
+  margin-inline: auto;
+}
+
+a {
+  color: var(--luz);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--papel);
+}
+
+:focus-visible {
+  outline: 2px solid var(--luz);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* header */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--papel);
+  font: 700 22px/1 var(--display);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 40px;
+  height: 40px;
+}
+
+.brand small {
+  color: var(--luz);
+  font: 600 13px var(--body);
+  letter-spacing: 0.3em;
+  text-transform: lowercase;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  color: var(--humo);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+  color: var(--papel);
+  text-decoration: underline;
+  text-decoration-color: var(--luz);
+  text-underline-offset: 7px;
+}
+
+/* text */
+
+.hero {
+  padding: 64px 0 52px;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: var(--luz);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font: 700 clamp(38px, 7vw, 68px)/1.04 var(--display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.lit {
+  color: var(--luz);
+}
+
+.lede {
+  max-width: 38em;
+  margin: 0;
+  color: var(--humo);
+  font-size: 20px;
+}
+
+section {
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  margin: 0 0 14px;
+  font: 700 27px/1.2 var(--display);
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+/* the steps on the home page */
+
+.steps {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--sombra);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--luz);
+  font: 700 22px/1.3 var(--display);
+}
+
+.steps strong {
+  display: block;
+  font: 700 19px/1.35 var(--display);
+}
+
+.steps span {
+  color: var(--humo);
+}
+
+.card {
+  padding: 22px 24px 10px;
+  border-radius: 12px;
+  background: var(--sombra);
+}
+
+/* privacy policy */
+
+.policy .hero {
+  padding-bottom: 36px;
+}
+
+.updated {
+  color: var(--humo);
+  font-size: 15px;
+}
+
+.policy section {
+  padding: 30px 0 18px;
+}
+
+.policy h2 {
+  font-size: 23px;
+}
+
+.policy ul {
+  margin: 0 0 14px;
+  padding-left: 1.2em;
+}
+
+.policy li {
+  margin: 8px 0;
+}
+
+.policy li::marker {
+  color: var(--luz);
+}
+
+.scope {
+  display: block;
+  margin-top: 2px;
+  color: var(--luz);
+  font: 14px ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* footer */
+
+footer {
+  margin-top: 24px;
+  padding: 30px 0 48px;
+  border-top: 1px solid var(--line);
+  color: var(--humo);
+  font-size: 14px;
+}
+
+footer .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+footer p {
+  max-width: 62em;
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
