@@ -24,12 +24,12 @@
     <div class="hero">
       <p class="eyebrow">Privacy policy</p>
       <h1>What the app reads, and <span class="lit">where it stays.</span></h1>
-      <p class="updated">Effective December 15, 2026</p>
+      <p class="updated">Effective December 17, 2026</p>
     </div>
 
     <section aria-labelledby="who">
       <h2 id="who">Who this covers</h2>
-      <p>A Contraluz Clips is a YouTube channel of Shorts, and the private app its owner uses to make and publish them ("the app"). The app runs on the owner's own computer. It isn't offered to anyone else, has no accounts and no sign-up, and is used only with the owner's own YouTube channels.</p>
+      <p>A Contraluz Clips is a YouTube channel of Shorts, also posted as Instagram Reels, and the private app its owner uses to make and publish them ("the app"). The app runs on the owner's own computer. It isn't offered to anyone else, has no accounts and no sign-up, and is used only with the owner's own YouTube channels and Instagram account.</p>
     </section>
 
     <section aria-labelledby="google">
@@ -46,16 +46,29 @@
       <p>The app doesn't read anything else from the Google account: no email, contacts, files, watch history or information about the channel's viewers.</p>
     </section>
 
+    <section aria-labelledby="instagram">
+      <h2 id="instagram">What the app accesses through Instagram</h2>
+      <p>The Shorts can also be posted as Reels on the owner's own Instagram professional account, through Meta's Instagram API. The owner connects the account with an access token from the app's Meta dashboard, which grants these permissions (named <code>instagram_*</code> or <code>instagram_business_*</code> depending on the login type):</p>
+      <ul>
+        <li><strong>instagram_basic</strong>: to read the account's user ID, username, name, profile picture and follower count, and its own Reels' links, likes and comment counts.</li>
+        <li><strong>instagram_content_publish</strong>: to post the Shorts as Reels, with their captions, at their publish times.</li>
+        <li><strong>instagram_manage_insights</strong>: to read the view counts of the account's own Reels.</li>
+        <li><strong>pages_show_list</strong>, <strong>pages_read_engagement</strong> and <strong>business_management</strong>: to find the Facebook Page the Instagram account is linked to, and the access token for it.</li>
+        <li><strong>pages_manage_posts</strong>: to hand each video to Instagram. The video is uploaded to the owner's Facebook Page as an unpublished video (no post is made and nobody sees it), Instagram fetches it from there, and the app deletes it from the Page right after. Nothing else is posted to or read from the Page.</li>
+      </ul>
+      <p>Meta's setup may also grant messaging and comment permissions by default; the app doesn't use them. The app doesn't read messages, comments' text, followers' identities or anything about other accounts. Data received from Meta is not sold, shared or used for advertising.</p>
+    </section>
+
     <section aria-labelledby="stored">
       <h2 id="stored">What the app stores, and where</h2>
       <p>Everything the app keeps is in a database on the owner's own computer:</p>
       <ul>
-        <li>the access token Google issues when the channel is connected, which the app's own screens never display;</li>
-        <li>the channel's name, handle, picture and public counts;</li>
-        <li>the Shorts it uploaded, with their titles, descriptions, tags and publish times;</li>
+        <li>the access tokens Google and Instagram issue when the channel and the account are connected, which the app's own screens never display;</li>
+        <li>the channel's and the Instagram account's name, handle, picture and public counts;</li>
+        <li>the Shorts and Reels it posted, with their titles, descriptions, captions, tags and publish times;</li>
         <li>the statistics listed above, for those Shorts and the channel.</li>
       </ul>
-      <p>There is no A Contraluz Clips server: this data isn't sent anywhere except to Google, in the requests needed to do the things described above.</p>
+      <p>There is no A Contraluz Clips server: this data isn't sent anywhere except to Google and Instagram, in the requests needed to do the things described above.</p>
     </section>
 
     <section aria-labelledby="sharing">
@@ -69,6 +82,7 @@
       <ul>
         <li><strong>Disconnect</strong> in the app revokes its access at Google and deletes the stored token.</li>
         <li>Access can also be removed at any time from the Google account's <a href="https://myaccount.google.com/permissions">third-party connections page</a>. The app then can't read or upload anything until the channel is connected again.</li>
+        <li>For Instagram, <strong>Disconnect</strong> in the app deletes the stored token. Access can also be removed in Instagram under Settings → Apps and websites; the token also stops working when it expires.</li>
         <li>The channel's public details, and the records of uploaded Shorts and their statistics, stay in the local database after disconnecting, so the channel's history isn't lost. The owner can delete them at any time.</li>
       </ul>
     </section>
@@ -84,8 +98,9 @@
     </section>
 
     <section aria-labelledby="terms">
-      <h2 id="terms">YouTube and Google</h2>
+      <h2 id="terms">YouTube, Google and Instagram</h2>
       <p>By connecting a channel to the app, you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of your data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+      <p>Posting to Instagram is subject to <a href="https://help.instagram.com/581066165581870">Instagram's Terms of Use</a> and <a href="https://privacycenter.instagram.com/policy">Meta's Privacy Policy</a>.</p>
     </section>
 
     <section aria-labelledby="changes">
